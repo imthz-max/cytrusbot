@@ -1,0 +1,41 @@
+# CytrusBot .gitignore
+
+# ─── NEVER commit these ──────────────────────────────────
+.env
+*.db
+*.sqlite3
+logs/
+
+# ─── Python ──────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+
+# ─── Virtual env ─────────────────────────────────────────
+venv/
+cytrusenv/
+.venv/
+env/
+
+# ─── Mac OS ──────────────────────────────────────────────
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# ─── IDE ─────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ─── Test artifacts ──────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/

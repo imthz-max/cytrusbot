@@ -1,0 +1,48 @@
+# CytrusBot — requirements.txt
+#
+# PHASE SPLIT — IMPORTANT:
+#
+# Phase 1 deps (below) work fine on Python 3.14.
+#
+# Phase 2+ deps (pandas / numpy / pandas-ta) are commented out because
+# pandas-ta==0.3.14b0 no longer exists on PyPI, and the replacement
+# (0.4.71b0) requires numba==0.61.2 which has no Python 3.14 wheels yet.
+# The confirmed fix is Python 3.12 — we'll switch when Phase 2 starts.
+# See: requirements_phase2.txt (created at Phase 2 start).
+
+# ── Phase 1: HTTP & scraping ──────────────────────────────────────────────
+httpx==0.27.0
+feedparser==6.0.11
+beautifulsoup4==4.12.3
+
+# ── Phase 1: Telegram bot ─────────────────────────────────────────────────
+python-telegram-bot==22.0
+
+# ── Phase 1: Crypto exchange (data only in Phase 1) ───────────────────────
+ccxt==4.3.90
+
+# ── Phase 1: Indian broker APIs ───────────────────────────────────────────
+kiteconnect==5.0.1          # Zerodha Kite
+# upstox-python-sdk==2.8.0  # Uncomment if using Upstox instead
+
+# ── Phase 1: NLP & sentiment ──────────────────────────────────────────────
+vaderSentiment==3.3.2
+
+# ── Phase 2+: Technical analysis — REQUIRES PYTHON 3.12 ──────────────────
+# Uncomment these when starting Phase 2 after switching to Python 3.12:
+# pandas-ta==0.4.71b0
+# pandas==2.2.2
+# numpy==1.26.4
+
+# ── Phase 1: Database ─────────────────────────────────────────────────────
+sqlalchemy==2.0.30
+
+# ── Phase 1: Scheduling ───────────────────────────────────────────────────
+schedule==1.2.2
+
+# ── Phase 1: Config & env ─────────────────────────────────────────────────
+python-dotenv==1.0.1
+
+# ── Phase 1: Utilities ────────────────────────────────────────────────────
+loguru==0.7.2
+rich==13.7.1
