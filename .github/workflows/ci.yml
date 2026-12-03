@@ -26,11 +26,16 @@ jobs:
       - name: Install project dependencies
         run: |
           python -m pip install --upgrade pip
-          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+          python -m pip install -r requirements.txt
+          python -m pip check
           pip install pytest
 
       - name: Run test suite
         env:
-          DRY_RUN_LIVE: true
+          DRY_RUN_LIVE: "true"
+          PAPER_MODE: "true"
+          TELEGRAM_ADMIN_USER_ID: "1"
+          TELEGRAM_BOT_TOKEN: "1:test-only"
+          GEMINI_API_KEY: "test-only"
         run: |
           python -m pytest -q tests

@@ -56,8 +56,8 @@ cytrusbot/
 git clone https://github.com/imthz-max/cytrusbot.git
 cd cytrusbot
 
-# Create the Python virtual environment (the repo already ships one for macOS)
-python3 -m venv cytrusenv
+# Create the Python 3.12 virtual environment
+python3.12 -m venv cytrusenv
 source cytrusenv/bin/activate
 
 # Upgrade pip and install dependencies
@@ -69,16 +69,11 @@ pip install -r requirements.txt
 ## Configuration
 Create a `.env` file (you can copy from `.env.example`) and fill in the required variables:
 ```dotenv
-# Telegram bot credentials
 TELEGRAM_BOT_TOKEN=your_bot_token_here
-TELEGRAM_CHAT_ID=your_chat_id_here
-
-# Database (SQLite will be created automatically)
-DATABASE_URL=sqlite:///cytrusbot.db
-
-# Optional broker credentials – required only for live trading
-ZERODHA_API_KEY=...
-ZERODHA_API_SECRET=...
+TELEGRAM_ADMIN_USER_ID=your_numeric_user_id
+GEMINI_API_KEY=your_gemini_api_key
+PAPER_MODE=True
+DATABASE_URL=sqlite:///db/cytrusbot.db
 ```
 The `print_config_summary()` function in `config.py` will display the loaded configuration on startup.
 
@@ -96,12 +91,12 @@ You should see log output in the console and a Telegram message confirming that 
 - Jobs are scheduled in `main.py` using the `schedule` library.
 - Each job wrapper (`run_et_rss_scraper`, `run_nlp_pipeline_job`, `run_signal_generator_job`, `run_risk_manager_job`, `reset_daily_halt_job`, `send_daily_digest_job`, `run_execution_engine_job`) catches any exception, logs it, **and calls** `notify_error("<Job Name>", e)` to push a Telegram alert.
 - The daily digest is sent at 15:35 IST; you can adjust the time in the scheduler block.
-- To test notifications locally, you can run the helper script in `scratch/verify_jobs.py` which executes each wrapper sequentially.
 
 ## Testing
 ```bash
 # Run the dry‑run test (covers the execution engine)
-python ./scratch/verify_jobs.py
+python -m pip install pytest
+python -m pytest -q tests/test_live_trader_dryrun.py
 
 # Run the full test suite (requires network access for some integration tests)
 pytest -q
